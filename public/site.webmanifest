@@ -1,7 +1,7 @@
 {
-    "name": "BentoPDF",
-    "short_name": "BentoPDF",
-    "description": "Free online PDF tools - Privacy-first PDF toolkit that works 100% in your browser",
+    "name": "Skivlo PDF Tools",
+    "short_name": "Skivlo",
+    "description": "Simple online tools for everyday PDF tasks, with advanced controls when you need them.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#222222",
