@@ -139,6 +139,13 @@ function rewriteInternalLinks(document, knownSlugs) {
 function rebrandToolPage(document, slug) {
   if (slug === 'privacy' || slug === 'terms') return;
 
+  for (const link of document.querySelectorAll(
+    'link[rel="icon"], link[rel="apple-touch-icon"]'
+  )) {
+    const href = link.getAttribute('href') || '';
+    if (!/favicon\\.svg(?:$|[?#])/i.test(href)) link.remove();
+  }
+
   for (const link of document.querySelectorAll('link[rel="canonical"]')) {
     if (SITE_URL) {
       link.setAttribute(
