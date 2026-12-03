@@ -738,7 +738,7 @@ export default defineConfig(({ command }) => {
       __DISABLE_GITHUB_STARS__: JSON.stringify(
         process.env.DISABLE_GITHUB_STARS === 'true'
       ),
-      __BRAND_NAME__: JSON.stringify(process.env.VITE_BRAND_NAME || ''),
+      __BRAND_NAME__: JSON.stringify(process.env.VITE_BRAND_NAME || 'Skivlo PDF Tools'),
       __DISABLED_TOOLS__: JSON.stringify(
         (process.env.DISABLE_TOOLS || '')
           .split(',')
