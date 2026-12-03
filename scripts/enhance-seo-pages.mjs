@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const DIST_DIR = path.resolve(__dirname, '../dist');
 const BASE_PATH = (process.env.BASE_URL || '/').replace(/\/$/, '');
-const SITE_URL = (process.env.SITE_URL || 'https://www.bentopdf.com').replace(
+const SITE_URL = (process.env.SITE_URL || '').replace(
   /\/+$/,
   ''
 );
@@ -41,7 +41,11 @@ function fixSocialImages(document) {
     for (const meta of document.querySelectorAll(selector)) {
       const value = meta.getAttribute('content');
       if (!imageExists(value)) {
-        meta.setAttribute('content', `${SITE_URL}${FALLBACK_SOCIAL_IMAGE}`);
+        if (SITE_URL) {
+          meta.setAttribute('content', `${SITE_URL}${FALLBACK_SOCIAL_IMAGE}`);
+        } else {
+          meta.remove();
+        }
       }
     }
   }
@@ -104,14 +108,14 @@ function injectFaqSchema(document) {
 }
 
 function injectWebsiteSchema(document) {
-  if (hasLdType(document, 'WebSite')) return;
+  if (!SITE_URL || hasLdType(document, 'WebSite')) return;
   const script = document.createElement('script');
   script.setAttribute('type', 'application/ld+json');
   script.textContent = serializeJsonLd({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'BentoPDF',
-    alternateName: ['Bento PDF', 'BentoPDF.com'],
+    name: 'Skivlo PDF Tools',
+    alternateName: ['Skivlo'],
     url: `${SITE_URL}/`,
   });
   document.body.appendChild(script);
