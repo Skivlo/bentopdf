@@ -82,7 +82,7 @@ function buildUrl(lang, pageName) {
 
 function generateSitemap() {
   if (!SITE_URL) {
-    const emptySitemap = `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\\n</urlset>\\n`;
+    const emptySitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n</urlset>\n`;
     fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), emptySitemap);
     fs.writeFileSync(path.resolve(__dirname, '../public/sitemap.xml'), emptySitemap);
     console.log('Sitemap deferred: configure SITE_URL after selecting the Skivlo launch domain.');

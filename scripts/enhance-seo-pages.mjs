@@ -124,10 +124,10 @@ function injectWebsiteSchema(document) {
 function rewriteInternalLinks(document, knownSlugs) {
   for (const link of document.querySelectorAll('a[href]')) {
     const href = link.getAttribute('href');
-    if (!href || /^(https?:|\\/\\/|#|mailto:|tel:|data:)/.test(href)) continue;
+    if (!href || /^(https?:|\/\/|#|mailto:|tel:|data:)/.test(href)) continue;
 
     const htmlMatch = href.match(
-      /^(?:\\.\\/|\\/)?([a-z0-9][a-z0-9-]{0,64})\\.html(#[^#]{0,128})?$/
+      /^(?:\.\/|\/)?([a-z0-9][a-z0-9-]{0,64})\.html(#[^#]{0,128})?$/
     );
     if (htmlMatch) {
       if (!knownSlugs.has(htmlMatch[1])) {
@@ -135,12 +135,12 @@ function rewriteInternalLinks(document, knownSlugs) {
         continue;
       }
       const target =
-        htmlMatch[1] === 'index' ? BASE_PATH || '/' : `${BASE_PATH}/${htmlMatch[1]}`;
-      link.setAttribute('href', `${target}${htmlMatch[2] || ''}`);
+        htmlMatch[1] === 'index' ? BASE_PATH || '/' : \`\${BASE_PATH}/\${htmlMatch[1]}\`;
+      link.setAttribute('href', \`\${target}\${htmlMatch[2] || ''}\`);
       continue;
     }
 
-    const routeMatch = href.match(/^\\/([a-z0-9][a-z0-9-]{0,64})\\/?(?:[?#].*)?$/);
+    const routeMatch = href.match(/^\/([a-z0-9][a-z0-9-]{0,64})\/?(?:[?#].*)?$/);
     if (!routeMatch) continue;
     const slug = routeMatch[1];
     const isLocale = fs.existsSync(path.join(__dirname, '../public/locales', slug));
