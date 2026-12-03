@@ -19,5 +19,5 @@ export function canonicalBasePath() {
 }
 
 export function isIndexingBlocked() {
-  return !isOfficialSiteUrl() && process.env.ALLOW_INDEXING !== 'true';
+  return !resolveSiteUrl() || process.env.ALLOW_INDEXING !== 'true';
 }

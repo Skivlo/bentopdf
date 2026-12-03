@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { canonicalBasePath, isIndexingBlocked } from './indexing-policy.mjs';
+import { canonicalBasePath, isIndexingBlocked, resolveSiteUrl } from './indexing-policy.mjs';
 import { createTranslationChecker } from './page-translation.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,17 +9,11 @@ const __dirname = path.dirname(__filename);
 
 const DIST_DIR = path.resolve(__dirname, '../dist');
 const LOCALES_DIR = path.resolve(__dirname, '../public/locales');
-// The blog is BentoPDF's own content, so generate-blog.mjs and the hand-written
-// blog pages keep their canonicals on the official site, also in self-hosted
-// builds with a custom SITE_URL or BASE_URL.
-const OFFICIAL_SITE_URL = 'https://www.bentopdf.com';
-const SITE_URL = (process.env.SITE_URL || OFFICIAL_SITE_URL).replace(
-  /\/+$/,
-  ''
-);
+const OFFICIAL_SITE_URL = '';
+const SITE_URL = resolveSiteUrl();
 const BASE_PATH = (process.env.BASE_URL || '/').replace(/\/$/, '');
-const HOST = new URL(SITE_URL).hostname;
-const OFFICIAL_HOST = new URL(OFFICIAL_SITE_URL).hostname;
+const HOST = SITE_URL ? new URL(SITE_URL).hostname : null;
+const OFFICIAL_HOST = OFFICIAL_SITE_URL ? new URL(OFFICIAL_SITE_URL).hostname : null;
 
 const NOINDEX_ALLOWLIST = new Set(['404.html', 'wasm-settings.html']);
 const SKIP_DIRS = new Set([
@@ -164,6 +158,7 @@ function auditHtml(file, knownSlugs) {
     fail('title', `${file.rel}: ${titles.length} <title> tags (expected 1)`);
   }
 
+  if (SITE_URL) {
   const canonicals = findAll(
     html,
     /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/g
@@ -215,6 +210,8 @@ function auditHtml(file, knownSlugs) {
     }
   }
 
+  }
+
   const robots = findOne(
     html,
     /<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i
@@ -245,6 +242,7 @@ function auditHtml(file, knownSlugs) {
     fail('aggregateRating', `${file.rel}: contains aggregateRating JSON-LD`);
   }
 
+  if (SITE_URL) {
   const hreflangTags = [
     ...html.matchAll(
       /<link[^>]+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/g
@@ -270,6 +268,8 @@ function auditHtml(file, knownSlugs) {
     } catch {
       fail('hreflang', `${file.rel}: hreflang href "${m[1]}" not a valid URL`);
     }
+  }
+
   }
 
   const descriptions = findAll(
@@ -333,6 +333,7 @@ function auditHtml(file, knownSlugs) {
 }
 
 function auditSitemap() {
+  if (!SITE_URL) return;
   const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
   if (!fs.existsSync(sitemapPath)) {
     fail('sitemap', 'dist/sitemap.xml not found');

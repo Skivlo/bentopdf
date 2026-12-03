@@ -124,19 +124,67 @@ function injectWebsiteSchema(document) {
 function rewriteInternalLinks(document, knownSlugs) {
   for (const link of document.querySelectorAll('a[href]')) {
     const href = link.getAttribute('href');
-    if (!href || /^(https?:|\/\/|#|mailto:|tel:|data:)/.test(href)) continue;
-    const match = href.match(
-      /^(?:\.\/|\/)?([a-z0-9][a-z0-9-]{0,64})\.html(#[^#]{0,128})?$/
+    if (!href || /^(https?:|\\/\\/|#|mailto:|tel:|data:)/.test(href)) continue;
+
+    const htmlMatch = href.match(
+      /^(?:\\.\\/|\\/)?([a-z0-9][a-z0-9-]{0,64})\\.html(#[^#]{0,128})?$/
     );
-    if (!match) continue;
-    if (!knownSlugs.has(match[1])) continue;
-    const target =
-      match[1] === 'index' ? BASE_PATH || '/' : `${BASE_PATH}/${match[1]}`;
-    link.setAttribute('href', `${target}${match[2] || ''}`);
+    if (htmlMatch) {
+      if (!knownSlugs.has(htmlMatch[1])) {
+        link.removeAttribute('href');
+        continue;
+      }
+      const target =
+        htmlMatch[1] === 'index' ? BASE_PATH || '/' : `${BASE_PATH}/${htmlMatch[1]}`;
+      link.setAttribute('href', `${target}${htmlMatch[2] || ''}`);
+      continue;
+    }
+
+    const routeMatch = href.match(/^\\/([a-z0-9][a-z0-9-]{0,64})\\/?(?:[?#].*)?$/);
+    if (!routeMatch) continue;
+    const slug = routeMatch[1];
+    const isLocale = fs.existsSync(path.join(__dirname, '../public/locales', slug));
+    if (!knownSlugs.has(slug) && !isLocale && slug !== 'docs' && slug !== 'blog') {
+      link.removeAttribute('href');
+    }
   }
 }
 
 function rebrandToolPage(document, slug) {
+  if (slug === 'licensing') {
+    document.title = 'Open Source & Third-Party Licenses | Skivlo PDF Tools';
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.setAttribute(
+        'content',
+        'Open-source licensing information and source-code access for Skivlo PDF Tools.'
+      );
+    }
+    const app = document.querySelector('#app');
+    if (app) {
+      app.innerHTML = `
+        <section class="lp-sec lp-sec--first">
+          <div class="lp-frame">
+            <div class="lp-head lp-head--center">
+              <div>
+                <h1 class="lp-h2"><span class="line">Open Source &</span><span class="line dim">Third-Party Licenses</span></h1>
+                <p class="lp-head-p">Licensing information for Skivlo PDF Tools.</p>
+              </div>
+            </div>
+            <div class="lp-pad">
+              <div class="lp-panel">
+                <h2 class="text-2xl font-bold text-white mb-4">Open-source foundation</h2>
+                <p class="text-gray-300 mb-4">Skivlo PDF Tools is based on BentoPDF and is distributed under the GNU Affero General Public License v3.0. The corresponding source code for this Skivlo fork is available in our public repository.</p>
+                <p class="mb-6"><a class="text-indigo-400 underline" href="https://github.com/Skivlo/bentopdf">View Skivlo source code and license files</a></p>
+                <h2 class="text-2xl font-bold text-white mb-4">Third-party components</h2>
+                <p class="text-gray-300 mb-4">The application includes third-party libraries and browser-processing components. Each component remains subject to its own license and notices. Review the repository's package metadata and bundled license files before redistributing or incorporating any component.</p>
+                <p class="text-gray-400 text-sm">This page is an informational summary, not a separate commercial license grant. The complete license texts and applicable notices take precedence.</p>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+  }
   for (const link of document.querySelectorAll(
     'link[rel="icon"], link[rel="apple-touch-icon"]'
   )) {

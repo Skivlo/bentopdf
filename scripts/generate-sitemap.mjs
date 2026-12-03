@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { OFFICIAL_SITE_URL, canonicalBasePath } from './indexing-policy.mjs';
+import { OFFICIAL_SITE_URL, canonicalBasePath, resolveSiteUrl } from './indexing-policy.mjs';
 import { createTranslationChecker } from './page-translation.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -10,10 +10,7 @@ const __dirname = path.dirname(__filename);
 
 const DIST_DIR = path.resolve(__dirname, '../dist');
 const LOCALES_DIR = path.resolve(__dirname, '../public/locales');
-const SITE_URL = (process.env.SITE_URL || 'https://www.bentopdf.com').replace(
-  /\/+$/,
-  ''
-);
+const SITE_URL = resolveSiteUrl();
 const EXCLUDED_PAGES = new Set(['404', 'wasm-settings']);
 
 const languages = fs.readdirSync(LOCALES_DIR).filter((file) => {
@@ -84,6 +81,13 @@ function buildUrl(lang, pageName) {
 }
 
 function generateSitemap() {
+  if (!SITE_URL) {
+    const emptySitemap = `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\\n</urlset>\\n`;
+    fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), emptySitemap);
+    fs.writeFileSync(path.resolve(__dirname, '../public/sitemap.xml'), emptySitemap);
+    console.log('Sitemap deferred: configure SITE_URL after selecting the Skivlo launch domain.');
+    return;
+  }
   console.log('🗺️  Generating multilingual sitemap...');
   console.log(`   SITE_URL: ${SITE_URL}`);
   console.log(`   Languages: ${languages.join(', ')}`);

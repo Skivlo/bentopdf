@@ -70,6 +70,7 @@ function loadPages(): Set<string> {
     'index',
     'privacy',
     'terms',
+    'licensing',
     '404',
     'pdf-converter',
     'pdf-editor',
