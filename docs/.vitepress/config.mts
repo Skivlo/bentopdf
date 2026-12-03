@@ -7,8 +7,6 @@ import { nav, sidebar } from './navigation.mjs'
 import { DESCRIPTION, FOOTER_MESSAGE } from './i18n/theme-labels.mjs'
 import { completeDocsLanguages } from '../../scripts/docs-languages.mjs'
 
-const SITE_URL = 'https://www.bentopdf.com'
-
 const docsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const labelsDir = path.join(docsDir, '.vitepress', 'i18n')
 
@@ -96,7 +94,7 @@ function localeThemeConfig(lang: string): DefaultTheme.Config {
         ),
         footer: {
             message: translate(FOOTER_MESSAGE),
-            copyright: 'Copyright © 2026 BentoPDF'
+            copyright: 'Skivlo PDF Tools'
         },
         outline: { label: translate('On this page') },
         docFooter: {
@@ -147,7 +145,7 @@ const locales = Object.fromEntries(
                 lang,
                 dir: RTL_LANGUAGES.has(lang) ? 'rtl' : 'ltr',
                 link: `/${lang}/`,
-                title: 'BentoPDF Docs',
+                title: 'Skivlo PDF Tools Docs',
                 description: labels[DESCRIPTION] || DESCRIPTION,
                 themeConfig: localeThemeConfig(lang)
             }
@@ -155,14 +153,8 @@ const locales = Object.fromEntries(
     })
 )
 
-function pageUrl(lang: string, pagePath: string) {
-    const prefix = lang === 'en' ? '' : `/${lang}`
-    const suffix = pagePath === 'index' ? '' : `/${pagePath.replace(/\/index$/, '')}`
-    return `${SITE_URL}/docs${prefix}${suffix}`
-}
-
 export default defineConfig({
-    title: "BentoPDF Docs",
+    title: "Skivlo PDF Tools Docs",
     description: DESCRIPTION,
     base: '/docs/',
     cleanUrls: true,
@@ -174,46 +166,18 @@ export default defineConfig({
         ...locales
     },
 
-    transformPageData(pageData) {
-        const relPath = pageData.relativePath.replace(/\.md$/, '')
-        const pageLang = enabled.find((lang) => relPath.startsWith(`${lang}/`))
-        const pagePath = pageLang ? relPath.slice(pageLang.length + 1) : relPath
-        const englishOnly = ENGLISH_ONLY_DOCS.has(pagePath)
-        const canonicalPath = englishOnly ? pagePath : relPath
-        const slug = canonicalPath === 'index' ? '' : canonicalPath.replace(/\/index$/, '')
-        const canonicalUrl = slug ? `${SITE_URL}/docs/${slug}` : `${SITE_URL}/docs`
-        pageData.frontmatter.head ??= []
-        pageData.frontmatter.head.push(['link', { rel: 'canonical', href: canonicalUrl }])
-        if (enabled.length === 0 || englishOnly) return
-        for (const lang of ['en', ...enabled]) {
-            const source = lang === 'en' ? pagePath : `${lang}/${pagePath}`
-            if (!fs.existsSync(path.join(docsDir, `${source}.md`))) continue
-            pageData.frontmatter.head.push([
-                'link',
-                { rel: 'alternate', hreflang: lang, href: pageUrl(lang, pagePath) }
-            ])
-        }
-        pageData.frontmatter.head.push([
-            'link',
-            { rel: 'alternate', hreflang: 'x-default', href: pageUrl('en', pagePath) }
-        ])
-    },
-
     themeConfig: {
-        logo: '/images/favicon-no-bg.svg',
-
         nav,
 
         sidebar,
 
         socialLinks: [
-            { icon: 'github', link: 'https://github.com/alam00000/bentopdf' },
-            { icon: 'discord', link: 'https://discord.gg/Bgq3Ay3f2w' }
+            { icon: 'github', link: 'https://github.com/Skivlo/bentopdf' }
         ],
 
         footer: {
             message: FOOTER_MESSAGE,
-            copyright: 'Copyright © 2026 BentoPDF'
+            copyright: 'Skivlo PDF Tools'
         },
 
         search: {
