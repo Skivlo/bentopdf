@@ -9,58 +9,23 @@
         <img
           id="nav-logo"
           src="{{baseUrl}}{{#if brandLogo}}{{brandLogo}}{{else}}images/favicon-no-bg.svg{{/if}}"
-          alt="{{#if brandName}}{{brandName}}{{else}}Bento PDF{{/if}} Logo"
+          alt="{{#if brandName}}{{brandName}}{{else}}Skivlo PDF Tools{{/if}} Logo"
           class="h-8 w-8"
         />
         <span id="nav-brand" class="text-white font-bold text-xl ml-2">
-          <a href="/">{{#if brandName}}{{brandName}}{{else}}BentoPDF{{/if}}</a>
+          <a href="/">{{#if brandName}}{{brandName}}{{else}}Skivlo PDF Tools{{/if}}</a>
         </span>
       </div>
 
       <!-- Desktop Navigation -->
-      <div
-        class="hidden lg:flex flex-1 items-center justify-center space-x-2 xl:space-x-8"
-      >
-        <a href="/" class="nav-link" data-i18n="nav.home">Home</a>
-        <a href="/about" class="nav-link" data-i18n="nav.about">About</a>
-        <a href="/contact" class="nav-link" data-i18n="nav.contact">Contact</a>
-        <a href="/licensing" class="nav-link" data-i18n="nav.licensing"
-          >Licensing</a
-        >
-        <div class="nav-products">
-          <button
-            id="products-menu-button"
-            type="button"
-            class="nav-link nav-products-trigger"
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="products-menu"
-          >
-            <span>Products</span>
-            <i data-lucide="chevron-down" class="nav-products-chevron"></i>
-          </button>
-          <div id="products-menu" class="nav-products-menu" role="menu" hidden>
-            <a href="/kura" role="menuitem">
-              <span class="nav-product-text">
-                <b>Kura</b>
-                <small>PDF/A, PDF/UA and PDF/X conversion engine.</small>
-              </span>
-            </a>
-            <a href="/hyper-compress" role="menuitem">
-              <span class="nav-product-text">
-                <b>Hyper Compress</b>
-                <small>Content-preserving PDF compression engine.</small>
-              </span>
-            </a>
-          </div>
-        </div>
-        <a href="{{docsUrl}}" class="nav-link" data-i18n="nav.docs">Docs</a>
-        <a href="/blog" class="nav-link">Blog</a>
+      <div class="hidden lg:flex flex-1 items-center justify-center space-x-8">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#tools-header" class="nav-link">All Tools</a>
       </div>
 
       <div class="hidden lg:flex items-center flex-shrink-0">
         <a
-          href="https://github.com/alam00000/bentopdf/"
+          href="https://github.com/Skivlo/bentopdf/"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 text-sm font-medium bg-gray-800 text-gray-200 border border-gray-600 pl-2.5 pr-3 py-1 rounded-full transition-colors duration-200 shadow-sm hover:shadow-md hover:bg-gray-700"
@@ -84,7 +49,7 @@
       <!-- Mobile Hamburger Button -->
       <div class="lg:hidden flex items-center gap-4">
         <a
-          href="https://github.com/alam00000/bentopdf/"
+          href="https://github.com/Skivlo/bentopdf/"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 text-sm font-medium bg-gray-800 text-gray-200 border border-gray-600 pl-2.5 pr-3 py-1 rounded-full transition-colors duration-200 shadow-sm hover:shadow-md hover:bg-gray-700"
@@ -158,32 +123,8 @@
     class="hidden lg:hidden bg-gray-900 border-t border-white/10"
   >
     <div class="px-2 pt-2 pb-3 space-y-1 text-center">
-      <a href="/" class="mobile-nav-link" data-i18n="nav.home">Home</a>
-      <a href="/about" class="mobile-nav-link" data-i18n="nav.about">About</a>
-      <a href="/contact" class="mobile-nav-link" data-i18n="nav.contact"
-        >Contact</a
-      >
-      <a href="/licensing" class="mobile-nav-link" data-i18n="nav.licensing"
-        >Licensing</a
-      >
-      <button
-        id="mobile-products-button"
-        type="button"
-        class="mobile-nav-link mobile-products-trigger"
-        aria-expanded="false"
-        aria-controls="mobile-products-menu"
-      >
-        <span>Products</span>
-        <i data-lucide="chevron-down" class="mobile-products-chevron"></i>
-      </button>
-      <div id="mobile-products-menu" class="mobile-products-menu" hidden>
-        <a href="/kura" class="mobile-nav-link">Kura</a>
-        <a href="/hyper-compress" class="mobile-nav-link">Hyper Compress</a>
-      </div>
-      <a href="{{docsUrl}}" class="mobile-nav-link" data-i18n="nav.docs"
-        >Docs</a
-      >
-      <a href="/blog" class="mobile-nav-link">Blog</a>
+      <a href="/" class="mobile-nav-link">Home</a>
+      <a href="/#tools-header" class="mobile-nav-link">All Tools</a>
     </div>
   </div>
 </nav>
