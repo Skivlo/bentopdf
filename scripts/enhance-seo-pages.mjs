@@ -143,7 +143,7 @@ function rebrandToolPage(document, slug) {
     'link[rel="icon"], link[rel="apple-touch-icon"]'
   )) {
     const href = link.getAttribute('href') || '';
-    if (!/favicon\\.svg(?:$|[?#])/i.test(href)) link.remove();
+    if (!/favicon\.svg(?:$|[?#])/i.test(href)) link.remove();
   }
 
   for (const link of document.querySelectorAll('link[rel="canonical"]')) {
