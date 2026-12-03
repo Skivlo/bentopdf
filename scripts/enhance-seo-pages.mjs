@@ -136,6 +136,100 @@ function rewriteInternalLinks(document, knownSlugs) {
   }
 }
 
+function rebrandToolPage(document, slug) {
+  if (slug === 'privacy' || slug === 'terms') return;
+
+  for (const link of document.querySelectorAll('link[rel="canonical"]')) {
+    if (SITE_URL) {
+      link.setAttribute(
+        'href',
+        slug === 'index' ? `${SITE_URL}/` : `${SITE_URL}/${slug}`
+      );
+    } else {
+      link.remove();
+    }
+  }
+
+  for (const selector of [
+    'meta[property="og:url"]',
+    'meta[name="twitter:url"]',
+  ]) {
+    for (const meta of document.querySelectorAll(selector)) {
+      if (SITE_URL) {
+        meta.setAttribute(
+          'content',
+          slug === 'index' ? `${SITE_URL}/` : `${SITE_URL}/${slug}`
+        );
+      } else {
+        meta.remove();
+      }
+    }
+  }
+
+  for (const selector of [
+    'meta[property="og:image"]',
+    'meta[name="twitter:image"]',
+  ]) {
+    for (const meta of document.querySelectorAll(selector)) {
+      const value = meta.getAttribute('content') || '';
+      if (/bentopdf\\.com/i.test(value)) {
+        if (SITE_URL) {
+          meta.setAttribute('content', `${SITE_URL}${FALLBACK_SOCIAL_IMAGE}`);
+        } else {
+          meta.remove();
+        }
+      }
+    }
+  }
+
+  for (const meta of document.querySelectorAll('meta[name="twitter:site"]')) {
+    if (/@bentopdf/i.test(meta.getAttribute('content') || '')) meta.remove();
+  }
+
+  for (const meta of document.querySelectorAll('meta[name="author"]')) {
+    if (/bentopdf/i.test(meta.getAttribute('content') || '')) {
+      meta.setAttribute('content', 'Skivlo PDF Tools');
+    }
+  }
+
+  for (const meta of document.querySelectorAll('meta[property="og:site_name"]')) {
+    meta.setAttribute('content', 'Skivlo PDF Tools');
+  }
+
+  for (const anchor of document.querySelectorAll('a[href]')) {
+    if (/bentopdf\\.com/i.test(anchor.getAttribute('href') || '')) {
+      anchor.removeAttribute('href');
+    }
+  }
+
+  for (const script of document.querySelectorAll(
+    'script[type="application/ld+json"]'
+  )) {
+    const source = script.textContent || '';
+    if (/bentopdf\\.com/i.test(source)) {
+      if (!SITE_URL) {
+        script.remove();
+      } else {
+        script.textContent = source.replace(
+          /https?:\\/\\/(?:www\\.)?bentopdf\\.com/gi,
+          SITE_URL
+        );
+      }
+    }
+  }
+
+  document.title = document.title
+    .replace(/BentoPDF's/g, "Skivlo's")
+    .replace(/BentoPDF/g, 'Skivlo PDF Tools')
+    .replace(/Bento PDF/g, 'Skivlo PDF Tools');
+
+  const html = document.documentElement.innerHTML
+    .replace(/BentoPDF's/g, "Skivlo's")
+    .replace(/BentoPDF/g, 'Skivlo PDF Tools')
+    .replace(/Bento PDF/g, 'Skivlo PDF Tools');
+  document.documentElement.innerHTML = html;
+}
+
 function enhance() {
   if (!fs.existsSync(DIST_DIR)) {
     console.error('enhance-seo-pages: dist not found, run vite build first');
@@ -150,6 +244,7 @@ function enhance() {
     const dom = new JSDOM(fs.readFileSync(file, 'utf-8'));
     const document = dom.window.document;
 
+    rebrandToolPage(document, slug);
     fixSocialImages(document);
     fixApplicationCategory(document);
     rewriteInternalLinks(document, knownSlugs);
