@@ -68,15 +68,8 @@ function loadPages(): Set<string> {
 
   const rootPages = [
     'index',
-    'about',
-    'contact',
-    'faq',
     'privacy',
     'terms',
-    'licensing',
-    'kura',
-    'hyper-compress',
-    'advertise',
     '404',
     'pdf-converter',
     'pdf-editor',
@@ -680,16 +673,8 @@ function rewriteHtmlPathsPlugin(): Plugin {
 export default defineConfig(({ command }) => {
   const USE_CDN = process.env.VITE_USE_CDN === 'true';
   const baseUrl = (process.env.BASE_URL || '/').replace(/\/?$/, '/');
-  const docsUrl =
-    baseUrl === '/' &&
-    (command === 'serve' || process.env.INCLUDE_DOCS === 'true')
-      ? '/docs/'
-      : 'https://www.bentopdf.com/docs';
-  const showAds =
-    command === 'serve' ||
-    ['bentopdf.com', 'www.bentopdf.com'].includes(
-      process.env.VERCEL_PROJECT_PRODUCTION_URL ?? ''
-    );
+  const docsUrl = `${baseUrl}docs/`;
+  const showAds = process.env.VITE_SHOW_ADS === 'true';
 
   if (USE_CDN) {
     console.log('[Vite] Using CDN for WASM files (with local fallback)');
@@ -802,26 +787,8 @@ export default defineConfig(({ command }) => {
             process.env.SIMPLE_MODE === 'true'
               ? resolve(__dirname, 'simple-index.html')
               : resolve(__dirname, 'index.html'),
-          about: resolve(__dirname, 'about.html'),
-          contact: resolve(__dirname, 'contact.html'),
-          faq: resolve(__dirname, 'faq.html'),
           privacy: resolve(__dirname, 'privacy.html'),
           terms: resolve(__dirname, 'terms.html'),
-          licensing: resolve(__dirname, 'licensing.html'),
-          kura: resolve(__dirname, 'kura.html'),
-          'hyper-compress': resolve(__dirname, 'hyper-compress.html'),
-          ...(showAds
-            ? { advertise: resolve(__dirname, 'advertise.html') }
-            : {}),
-          ...Object.fromEntries(
-            fs
-              .readdirSync(resolve(__dirname, 'blog'))
-              .filter((f) => f.endsWith('.html'))
-              .map((f) => [
-                `blog-${f.replace('.html', '')}`,
-                resolve(__dirname, 'blog', f),
-              ])
-          ),
           '404': resolve(__dirname, '404.html'),
           // Category Hub Pages
           'pdf-converter': resolve(__dirname, 'pdf-converter.html'),
