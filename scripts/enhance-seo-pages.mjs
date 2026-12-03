@@ -172,7 +172,7 @@ function rebrandToolPage(document, slug) {
   ]) {
     for (const meta of document.querySelectorAll(selector)) {
       const value = meta.getAttribute('content') || '';
-      if (/bentopdf\\.com/i.test(value)) {
+      if (/bentopdf\.com/i.test(value)) {
         if (SITE_URL) {
           meta.setAttribute('content', `${SITE_URL}${FALLBACK_SOCIAL_IMAGE}`);
         } else {
@@ -197,7 +197,7 @@ function rebrandToolPage(document, slug) {
   }
 
   for (const anchor of document.querySelectorAll('a[href]')) {
-    if (/bentopdf\\.com/i.test(anchor.getAttribute('href') || '')) {
+    if (/bentopdf\.com/i.test(anchor.getAttribute('href') || '')) {
       anchor.removeAttribute('href');
     }
   }
@@ -206,12 +206,12 @@ function rebrandToolPage(document, slug) {
     'script[type="application/ld+json"]'
   )) {
     const source = script.textContent || '';
-    if (/bentopdf\\.com/i.test(source)) {
+    if (/bentopdf\.com/i.test(source)) {
       if (!SITE_URL) {
         script.remove();
       } else {
         script.textContent = source.replace(
-          /https?:\\/\\/(?:www\\.)?bentopdf\\.com/gi,
+          /https?:\/\/(?:www\.)?bentopdf\.com/gi,
           SITE_URL
         );
       }
