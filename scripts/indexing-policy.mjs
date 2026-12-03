@@ -1,4 +1,4 @@
-export const OFFICIAL_SITE_URL = 'https://www.bentopdf.com';
+export const OFFICIAL_SITE_URL = '';
 
 export function resolveSiteUrl() {
   return (process.env.SITE_URL || OFFICIAL_SITE_URL).replace(/\/+$/, '');
