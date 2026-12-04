@@ -33,6 +33,9 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      - name: Security audit
+        run: npm run security:audit
+
       - name: Run tests
         run: npm run test:run
 
