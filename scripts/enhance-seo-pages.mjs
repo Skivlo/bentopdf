@@ -135,8 +135,8 @@ function rewriteInternalLinks(document, knownSlugs) {
         continue;
       }
       const target =
-        htmlMatch[1] === 'index' ? BASE_PATH || '/' : \`\${BASE_PATH}/\${htmlMatch[1]}\`;
-      link.setAttribute('href', \`\${target}\${htmlMatch[2] || ''}\`);
+        htmlMatch[1] === 'index' ? BASE_PATH || '/' : `${BASE_PATH}/${htmlMatch[1]}`;
+      link.setAttribute('href', `${target}${htmlMatch[2] || ''}`);
       continue;
     }
 
