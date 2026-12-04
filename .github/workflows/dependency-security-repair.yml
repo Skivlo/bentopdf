@@ -1,0 +1,72 @@
+name: Dependency Security Repair
+
+on:
+  push:
+    branches:
+      - skivlo/product-foundation
+    paths:
+      - 'package.json'
+      - '.github/workflows/dependency-security-repair.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dependency-security-repair
+  cancel-in-progress: false
+
+jobs:
+  repair-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Resolve dependency override
+        run: npm install --no-fund --no-audit
+
+      - name: Apply compatible security updates
+        run: npm audit fix --audit-level=critical --no-fund
+
+      - name: Verify reproducible clean install
+        run: npm ci --no-fund
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Security lint
+        run: npm run lint:security
+
+      - name: Security pattern checks
+        run: npm run security:patterns
+
+      - name: Tests
+        run: npm run test:run
+
+      - name: Full production build including docs
+        run: npm run build:with-docs
+
+      - name: Commit verified lockfile updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "No dependency changes to commit."
+          else
+            git commit -m "Fix patched npm dependency advisories"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
