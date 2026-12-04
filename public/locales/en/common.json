@@ -189,7 +189,7 @@
     },
     "areFilesSecure": {
       "question": "Are my files secure? Where are they processed?",
-      "answer": "Many tools process files locally in your browser. However, loading the website, retrieving external resources, or using a feature that connects to another service can involve network requests. Check the tool's instructions before processing sensitive documents."
+      "answer": "Many tools process files locally in your browser. Loading the website, retrieving external resources, or using a feature that connects to another service can still involve network requests. Check each tool's instructions before processing sensitive documents."
     },
     "platforms": {
       "question": "Does it work on Mac, Windows, and Mobile?",
@@ -204,7 +204,7 @@
       "answer": "Many tools process files directly in your browser rather than uploading them to a Skivlo processing server. Some features may still contact external services or retrieve external resources. Review the individual tool instructions and Privacy Policy."
     },
     "different": {
-      "question": "What makes BentoPDF different from other PDF tools?",
+      "question": "What makes Skivlo PDF Tools different?",
       "answer": "Many PDF operations run locally in your browser. Some features may rely on external resources or services, so not every workflow should be assumed to work offline."
     },
     "browserBased": {
@@ -212,8 +212,8 @@
       "answer": "Browser-based processing can reduce the need to send documents to a processing server. It does not eliminate all network requests made by the website or third-party services."
     },
     "analytics": {
-      "question": "Does Skivlo use cookies or analytics?",
-      "answer": "The Privacy Policy should be checked for the current details of hosting logs, cookies, analytics, advertising, and third-party services. Any future analytics or advertising integrations must be disclosed there."
+      "question": "What should I know about cookies and analytics?",
+      "answer": "The Privacy Policy should explain hosting logs, cookies, analytics, advertising, and third-party services. It must be kept accurate before any analytics or advertising integrations are enabled."
     }
   },
   "testimonials": {
@@ -296,7 +296,7 @@
     "philosophy": {
       "label": "Our Core Philosophy",
       "title": "Privacy First. Always.",
-      "description": "Every BentoPDF tool runs locally in your browser. Your files are never uploaded, nobody else sees your documents, and nothing tracks what you do."
+      "description": "Every Skivlo PDF Tools tool runs locally in your browser. Your files are never uploaded, nobody else sees your documents, and nothing tracks what you do."
     },
     "whyBentopdf": {
       "title": "Why",
@@ -319,7 +319,7 @@
     },
     "cta": {
       "title": "Ready to get started?",
-      "description": "Join thousands of users who trust BentoPDF for their daily document needs. Experience the difference that privacy and performance can make.",
+      "description": "Join thousands of users who trust Skivlo PDF Tools for their daily document needs. Experience the difference that privacy and performance can make.",
       "button": "Explore All Tools"
     }
   },
