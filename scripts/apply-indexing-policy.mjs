@@ -13,12 +13,12 @@ const SITE_URL = resolveSiteUrl();
 if (fs.existsSync(ROBOTS_PATH)) {
   const robots = fs
     .readFileSync(ROBOTS_PATH, 'utf-8')
-    .replace(/^Sitemap:\\s*.*$/gim, '')
+    .replace(/^Sitemap:\s*.*$/gim, '')
     .trimEnd();
   const sitemapLine = SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml` : '';
   fs.writeFileSync(
     ROBOTS_PATH,
-    [robots, sitemapLine].filter(Boolean).join('\\n\\n') + '\\n'
+    [robots, sitemapLine].filter(Boolean).join('\n\n') + '\n'
   );
 }
 
