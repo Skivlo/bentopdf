@@ -7,10 +7,6 @@ Allow: /
 # Internal and temporary paths
 Disallow: /api/
 Disallow: /src/
-Disallow: /*.wasm$
-Disallow: /*.wasm.gz$
-Disallow: /*.data.gz$
-Disallow: /*.br$
 Disallow: /tmp/
 Disallow: /temp/
 Disallow: /uploads/
