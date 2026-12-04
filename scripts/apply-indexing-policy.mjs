@@ -7,6 +7,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
 const NOINDEX_META = '<meta name="robots" content="noindex, follow" />';
 
+const ROBOTS_PATH = path.join(DIST_DIR, 'robots.txt');
+const SITE_URL = resolveSiteUrl();
+
+if (fs.existsSync(ROBOTS_PATH)) {
+  const robots = fs
+    .readFileSync(ROBOTS_PATH, 'utf-8')
+    .replace(/^Sitemap:\\s*.*$/gim, '')
+    .trimEnd();
+  const sitemapLine = SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml` : '';
+  fs.writeFileSync(
+    ROBOTS_PATH,
+    [robots, sitemapLine].filter(Boolean).join('\\n\\n') + '\\n'
+  );
+}
+
 function listHtml(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
