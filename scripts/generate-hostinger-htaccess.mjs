@@ -79,6 +79,10 @@ ${headerLines}
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # Normalize trailing slashes on non-directory routes.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ $1 [R=301,L]
+
   # Resolve extensionless page URLs to generated HTML files.
   # Covers root pages, translated pages, and VitePress documentation pages.
   RewriteCond %{REQUEST_FILENAME}.html -f
