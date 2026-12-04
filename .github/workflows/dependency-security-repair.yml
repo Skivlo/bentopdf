@@ -1,4 +1,5 @@
 name: Dependency Security Repair
+# Temporary bootstrap workflow: remove after the verified lockfile repair.
 
 on:
   push:
