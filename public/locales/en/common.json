@@ -12,17 +12,13 @@
     "noLanguagesFound": "No languages found",
     "breadcrumb": "Breadcrumb"
   },
-  "donation": {
-    "message": "Love BentoPDF? Help us keep it free and open source!",
-    "button": "Donate"
-  },
   "hero": {
     "title": "The",
     "pdfToolkit": "PDF Toolkit",
-    "builtForPrivacy": "built for privacy",
+    "builtForPrivacy": "built for everyday PDF work",
     "noSignups": "No Signups",
     "unlimitedUse": "Unlimited Use",
-    "worksOffline": "Works Offline",
+    "worksOffline": "Browser-based tools",
     "startUsing": "Start Using Now"
   },
   "usedBy": {
@@ -30,18 +26,18 @@
   },
   "features": {
     "title": "Why choose",
-    "bentoPdf": "BentoPDF?",
+    "bentoPdf": "Skivlo PDF Tools?",
     "noSignup": {
       "title": "No Signup",
       "description": "Start instantly, no accounts or emails."
     },
     "noUploads": {
-      "title": "No Uploads",
-      "description": "100% client-side, your files never leave your device."
+      "title": "Browser Processing",
+      "description": "Many tools process files locally in your browser. Check each tool's notes for any external resource requirements."
     },
     "foreverFree": {
-      "title": "Forever Free",
-      "description": "All tools, no trials, no paywalls."
+      "title": "Free to Use",
+      "description": "Skivlo PDF Tools is currently free to use."
     },
     "noLimits": {
       "title": "No Limits",
@@ -188,36 +184,36 @@
     "questions": "Questions",
     "sectionTitle": "Frequently Asked Questions",
     "isFree": {
-      "question": "Is BentoPDF really free?",
-      "answer": "Yes, absolutely. All tools on BentoPDF are 100% free to use, with no file limits, no sign-ups, and no watermarks. We believe everyone deserves access to simple, powerful PDF tools without a paywall."
+      "question": "Are Skivlo PDF Tools free?",
+      "answer": "Yes. The available PDF tools are currently free to use, with no account required."
     },
     "areFilesSecure": {
       "question": "Are my files secure? Where are they processed?",
-      "answer": "Your files are as secure as possible because they never leave your computer. All processing happens directly in your web browser (client-side). We never upload your files to a server, so you maintain complete privacy and control over your documents."
+      "answer": "Many tools process files locally in your browser. However, loading the website, retrieving external resources, or using a feature that connects to another service can involve network requests. Check the tool's instructions before processing sensitive documents."
     },
     "platforms": {
       "question": "Does it work on Mac, Windows, and Mobile?",
-      "answer": "Yes! Since BentoPDF runs entirely in your browser, it works on any operating system with a modern web browser, including Windows, macOS, Linux, iOS, and Android."
+      "answer": "Skivlo PDF Tools works in modern browsers on desktop and mobile devices. Supported features can vary by browser and device."
     },
     "gdprCompliant": {
-      "question": "Is BentoPDF GDPR compliant?",
-      "answer": "Yes. BentoPDF is fully GDPR compliant. Since all file processing happens locally in your browser and we never collect or transmit your files to any server, we have no access to your data. This ensures you are always in control of your documents."
+      "question": "Does local processing automatically make a website GDPR-compliant?",
+      "answer": "No. Privacy compliance depends on all personal-data processing, including hosting logs, website requests, and third-party services—not only where PDF files are processed."
     },
     "dataStorage": {
-      "question": "Do you store or track any of my files?",
-      "answer": "No. We never store, track, or log your files. Everything you do on BentoPDF happens in your browser memory and disappears once you close the page. There are no uploads, no history logs, and no servers involved."
+      "question": "Are my files uploaded to Skivlo for processing?",
+      "answer": "Many tools process files directly in your browser rather than uploading them to a Skivlo processing server. Some features may still contact external services or retrieve external resources. Review the individual tool instructions and Privacy Policy."
     },
     "different": {
       "question": "What makes BentoPDF different from other PDF tools?",
-      "answer": "Most PDF tools upload your files to a server for processing. BentoPDF never does that. We use secure, modern web technology to process your files directly in your browser. This means faster performance, stronger privacy, and complete peace of mind."
+      "answer": "Many PDF operations run locally in your browser. Some features may rely on external resources or services, so not every workflow should be assumed to work offline."
     },
     "browserBased": {
       "question": "How does browser-based processing keep me safe?",
-      "answer": "By running entirely inside your browser, BentoPDF ensures that your files never leave your device. This eliminates the risks of server hacks, data breaches, or unauthorized access. Your files remain yours, always."
+      "answer": "Browser-based processing can reduce the need to send documents to a processing server. It does not eliminate all network requests made by the website or third-party services."
     },
     "analytics": {
-      "question": "Do you use cookies or analytics to track me?",
-      "answer": "No. BentoPDF does not track you at all. We do not use cookies, analytics, or any tracking scripts, not even on the live website at bentopdf.com. We never know who you are or what you do with the tools."
+      "question": "Does Skivlo use cookies or analytics?",
+      "answer": "The Privacy Policy should be checked for the current details of hosting logs, cookies, analytics, advertising, and third-party services. Any future analytics or advertising integrations must be disclosed there."
     }
   },
   "testimonials": {
@@ -227,11 +223,11 @@
   },
   "support": {
     "title": "Like My Work?",
-    "description": "BentoPDF is a passion project, built to provide a free, private, and powerful PDF toolkit for everyone. If you find it useful, consider supporting its development. Every coffee helps!",
+    "description": "Skivlo PDF Tools is built to provide simple PDF tools for everyday work.",
     "buyMeCoffee": "Buy Me a Coffee"
   },
   "footer": {
-    "copyright": "© 2026 BentoPDF. All rights reserved.",
+    "copyright": "© 2026 Skivlo PDF Tools.",
     "version": "Version",
     "company": "Company",
     "aboutUs": "About Us",
