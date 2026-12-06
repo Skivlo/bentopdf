@@ -2595,3 +2595,63 @@ body.lp #tool-interface #tool-content textarea::placeholder { color: #94a0b2; }
   body.lp .lp-actions { margin-top: 16px; }
 }
 
+
+
+/* Skivlo light workspace refinement: scoped to the interactive tool surface. */
+body.lp #tool-interface {
+  background: #ffffff !important;
+  color: #263149 !important;
+  border-color: #e3e8f1 !important;
+}
+body.lp #tool-interface [class*="bg-gray-"]:not(button):not(.btn) {
+  background-color: #f7f8fc !important;
+}
+body.lp #tool-interface [class*="text-gray-"] { color: #58657a !important; }
+body.lp #tool-interface [class*="border-gray-"] { border-color: #e1e6ef !important; }
+body.lp #tool-interface h1,
+body.lp #tool-interface h2,
+body.lp #tool-interface h3,
+body.lp #tool-interface label,
+body.lp #tool-interface .text-white:not(button):not(.btn) { color: #202b40 !important; }
+body.lp #tool-interface button:not(.btn):not([class*="bg-indigo"]):not([class*="bg-red"]) {
+  color: #39465d;
+}
+body.lp #tool-interface #drop-zone {
+  background: #fbfcff !important;
+  border: 2px dashed #cbd5e1 !important;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+body.lp #tool-interface #drop-zone:hover,
+body.lp #tool-interface #drop-zone:focus-within {
+  background: #f2f3ff !important;
+  border-color: #8177ef !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.08);
+}
+body.lp #loader-modal > div,
+body.lp #alert-modal > div,
+body.lp #password-modal > div {
+  background: #fff !important;
+  color: #263149 !important;
+  border-color: #e1e6ef !important;
+}
+body.lp #loader-modal p,
+body.lp #alert-modal h3,
+body.lp #alert-modal p,
+body.lp #password-modal h3,
+body.lp #password-modal p { color: #263149 !important; }
+body.lp #tool-interface input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.lp #tool-interface select,
+body.lp #tool-interface textarea {
+  background: #fff !important;
+  color: #263149 !important;
+  border-color: #d9e0eb !important;
+}
+body.lp #tool-interface input::placeholder,
+body.lp #tool-interface textarea::placeholder { color: #929db0 !important; }
+body.lp #tool-interface :focus-visible {
+  outline: 2px solid #7770e8;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.lp #tool-interface #drop-zone { transition: none; }
+}
