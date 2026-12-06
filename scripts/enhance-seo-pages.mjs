@@ -174,7 +174,7 @@ function rebrandToolPage(document, slug) {
             <div class="lp-pad">
               <div class="lp-panel">
                 <h2 class="text-2xl font-bold text-white mb-4">Open-source foundation</h2>
-                <p class="text-gray-300 mb-4">Skivlo PDF Tools is based on BentoPDF and is distributed under the GNU Affero General Public License v3.0. The corresponding source code for this Skivlo fork is available in our public repository.</p>
+                <p class="text-gray-300 mb-4">Skivlo PDF Tools is a modified open-source application distributed under the GNU Affero General Public License v3.0. The corresponding source code, modifications and applicable third-party notices are available in our public repository.</p>
                 <p class="mb-6"><a class="text-indigo-400 underline" href="https://github.com/Skivlo/bentopdf">View Skivlo source code and license files</a></p>
                 <h2 class="text-2xl font-bold text-white mb-4">Third-party components</h2>
                 <p class="text-gray-300 mb-4">The application includes third-party libraries and browser-processing components. Each component remains subject to its own license and notices. Review the repository's package metadata and bundled license files before redistributing or incorporating any component.</p>
@@ -272,14 +272,14 @@ function rebrandToolPage(document, slug) {
   }
 
   document.title = document.title
-    .replace(/BentoPDF's/g, "Skivlo's")
-    .replace(/BentoPDF/g, 'Skivlo PDF Tools')
-    .replace(/Bento PDF/g, 'Skivlo PDF Tools');
+    .replace(/Skivlo's/g, "Skivlo's")
+    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools')
+    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools');
 
   const html = document.documentElement.innerHTML
-    .replace(/BentoPDF's/g, "Skivlo's")
-    .replace(/BentoPDF/g, 'Skivlo PDF Tools')
-    .replace(/Bento PDF/g, 'Skivlo PDF Tools');
+    .replace(/Skivlo's/g, "Skivlo's")
+    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools')
+    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools');
   document.documentElement.innerHTML = html;
 }
 
