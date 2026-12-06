@@ -273,13 +273,17 @@ function rebrandToolPage(document, slug) {
 
   document.title = document.title
     .replace(/Skivlo's/g, "Skivlo's")
-    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools')
-    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools');
+    .replace(/BentoPDF/gi, 'Skivlo PDF Tools')
+    .replace(/Bento PDF/gi, 'Skivlo PDF Tools')
+    .replace(/BentoPDF/gi, 'Skivlo PDF Tools')
+    .replace(/Bento PDF/gi, 'Skivlo PDF Tools');
 
   const html = document.documentElement.innerHTML
     .replace(/Skivlo's/g, "Skivlo's")
-    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools')
-    .replace(/Skivlo PDF Tools/g, 'Skivlo PDF Tools');
+    .replace(/BentoPDF/gi, 'Skivlo PDF Tools')
+    .replace(/Bento PDF/gi, 'Skivlo PDF Tools')
+    .replace(/BentoPDF/gi, 'Skivlo PDF Tools')
+    .replace(/Bento PDF/gi, 'Skivlo PDF Tools');
   document.documentElement.innerHTML = html;
 }
 
