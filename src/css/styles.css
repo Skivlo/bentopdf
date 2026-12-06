@@ -2006,3 +2006,77 @@ body:not(.lp) .legal-content a { color: #5546e8; }
   body:not(.lp) #drop-zone { min-height: 11rem; }
 }
 
+
+
+/* Standalone SEO tool pages use the same Skivlo light workspace as the homepage. */
+body:has(#tool-uploader) {
+  background: #f6f8fc !important;
+  color: #263149 !important;
+}
+body:has(#tool-uploader) nav.bg-gray-900,
+body:has(#tool-uploader) #mobile-menu {
+  background: #ffffff !important;
+  color: #263149 !important;
+  border-color: #e5eaf2 !important;
+}
+body:has(#tool-uploader) nav #nav-brand,
+body:has(#tool-uploader) nav #nav-brand a,
+body:has(#tool-uploader) nav .nav-link,
+body:has(#tool-uploader) nav #mobile-menu a {
+  color: #263149 !important;
+}
+body:has(#tool-uploader) #uploader {
+  background: #f6f8fc !important;
+}
+body:has(#tool-uploader) #tool-uploader,
+body:has(#tool-uploader) #loader-modal > div,
+body:has(#tool-uploader) #alert-modal > div {
+  background: #ffffff !important;
+  color: #263149 !important;
+  border-color: #e3e8f1 !important;
+  box-shadow: 0 14px 36px rgba(30,41,59,.07) !important;
+}
+body:has(#tool-uploader) #tool-uploader h1,
+body:has(#tool-uploader) #tool-uploader h2,
+body:has(#tool-uploader) #tool-uploader h3,
+body:has(#tool-uploader) #tool-uploader label,
+body:has(#tool-uploader) #tool-uploader .text-white:not(button):not(.btn) {
+  color: #202b40 !important;
+}
+body:has(#tool-uploader) #tool-uploader [class*="text-gray-"] { color: #58657a !important; }
+body:has(#tool-uploader) #tool-uploader [class*="border-gray-"] { border-color: #e1e6ef !important; }
+body:has(#tool-uploader) #tool-uploader [class*="bg-gray-"]:not(button):not(.btn) {
+  background-color: #f7f8fc !important;
+}
+body:has(#tool-uploader) #drop-zone {
+  background: #fbfcff !important;
+  border: 2px dashed #cbd5e1 !important;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+body:has(#tool-uploader) #drop-zone:hover,
+body:has(#tool-uploader) #drop-zone:focus-within {
+  background: #f2f3ff !important;
+  border-color: #8177ef !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.08);
+}
+body:has(#tool-uploader) #tool-uploader input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body:has(#tool-uploader) #tool-uploader select,
+body:has(#tool-uploader) #tool-uploader textarea {
+  background: #fff !important;
+  color: #263149 !important;
+  border-color: #d9e0eb !important;
+}
+body:has(#tool-uploader) #tool-uploader input::placeholder,
+body:has(#tool-uploader) #tool-uploader textarea::placeholder { color: #929db0 !important; }
+body:has(#tool-uploader) #loader-modal,
+body:has(#tool-uploader) #alert-modal { background-color: rgba(15,23,42,.38) !important; }
+body:has(#tool-uploader) #loader-modal p,
+body:has(#tool-uploader) #alert-modal h3,
+body:has(#tool-uploader) #alert-modal p { color: #263149 !important; }
+body:has(#tool-uploader) #tool-uploader :focus-visible {
+  outline: 2px solid #7770e8;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#tool-uploader) #drop-zone { transition: none; }
+}
