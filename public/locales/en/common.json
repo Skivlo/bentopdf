@@ -13,9 +13,9 @@
     "breadcrumb": "Breadcrumb"
   },
   "hero": {
-    "title": "The",
-    "pdfToolkit": "PDF Toolkit",
-    "builtForPrivacy": "built for everyday PDF work",
+    "title": "PDF",
+    "pdfToolkit": "Tools",
+    "builtForPrivacy": "for work made simple",
     "noSignups": "No Signups",
     "unlimitedUse": "Batch Processing",
     "worksOffline": "Browser-based tools",
@@ -25,8 +25,8 @@
     "title": "Used by companies and people working at"
   },
   "features": {
-    "title": "Why choose",
-    "bentoPdf": "Skivlo PDF Tools?",
+    "title": "Everything you need for",
+    "bentoPdf": "everyday PDF work",
     "noSignup": {
       "title": "No Signup",
       "description": "Start instantly, no accounts or emails."
