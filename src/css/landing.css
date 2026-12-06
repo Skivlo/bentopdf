@@ -2558,3 +2558,40 @@ body.lp #tool-interface #drop-zone.bg-gray-700 {
   body.lp #tool-interface { padding: 1rem !important; }
 }
 
+/* First-viewport hierarchy: heading, value proposition and primary action */
+body.lp .lp-hero {
+  padding-top: clamp(42px, 6.2vw, 76px);
+  padding-bottom: clamp(44px, 5vw, 64px);
+}
+body.lp .lp-h1 {
+  font-size: clamp(46px, 6.4vw, 74px);
+  line-height: 1.03;
+}
+body.lp .lp-sub { margin-top: 16px; line-height: 1.58; }
+body.lp .lp-checks { margin-top: 16px; }
+body.lp .lp-actions { margin-top: 20px; }
+body.lp #tool-interface input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.lp #tool-interface select,
+body.lp #tool-interface textarea,
+body.lp #tool-interface #tool-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.lp #tool-interface #tool-content select,
+body.lp #tool-interface #tool-content textarea {
+  background: #fff;
+  color: #263149;
+  border-color: #d9e0eb;
+}
+body.lp #tool-interface input::placeholder,
+body.lp #tool-interface textarea::placeholder,
+body.lp #tool-interface #tool-content input::placeholder,
+body.lp #tool-interface #tool-content textarea::placeholder { color: #94a0b2; }
+@media (max-width: 639px) {
+  body.lp .lp-hero {
+    padding-top: 34px;
+    padding-bottom: 42px;
+  }
+  body.lp .lp-h1 { font-size: clamp(40px, 10.5vw, 54px); }
+  body.lp .lp-sub { font-size: 15px; margin-top: 14px; }
+  body.lp .lp-checks { margin-top: 12px; }
+  body.lp .lp-actions { margin-top: 16px; }
+}
+
