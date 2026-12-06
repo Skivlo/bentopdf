@@ -1885,3 +1885,124 @@ details > summary .icon {
   gap: 0.25rem;
   padding: 0.25rem 0;
 }
+
+/* Skivlo shared light interface — scoped to tool and legal pages */
+body:not(.lp) {
+  background: #f5f7fb !important;
+  color: #263149 !important;
+}
+body:not(.lp) #app,
+body:not(.lp) #tool-interface,
+body:not(.lp) #tool-content {
+  color: #263149;
+}
+body:not(.lp) #app .bg-gray-900,
+body:not(.lp) #app .bg-gray-800,
+body:not(.lp) #app .bg-gray-700,
+body:not(.lp) #tool-interface.bg-gray-800,
+body:not(.lp) #tool-interface .bg-gray-900,
+body:not(.lp) #tool-interface .bg-gray-800,
+body:not(.lp) #tool-interface .bg-gray-700,
+body:not(.lp) #tool-content .bg-gray-900,
+body:not(.lp) #tool-content .bg-gray-800,
+body:not(.lp) #tool-content .bg-gray-700 {
+  background-color: #fff !important;
+}
+body:not(.lp) #app .bg-gray-700.text-white,
+body:not(.lp) #tool-interface .bg-gray-700.text-white,
+body:not(.lp) #tool-content .bg-gray-700.text-white {
+  color: #334155 !important;
+}
+body:not(.lp) #app .text-gray-100,
+body:not(.lp) #app .text-gray-200,
+body:not(.lp) #app .text-gray-300,
+body:not(.lp) #app .text-gray-400,
+body:not(.lp) #tool-interface .text-gray-100,
+body:not(.lp) #tool-interface .text-gray-200,
+body:not(.lp) #tool-interface .text-gray-300,
+body:not(.lp) #tool-interface .text-gray-400,
+body:not(.lp) #tool-content .text-gray-100,
+body:not(.lp) #tool-content .text-gray-200,
+body:not(.lp) #tool-content .text-gray-300,
+body:not(.lp) #tool-content .text-gray-400 {
+  color: #526078 !important;
+}
+body:not(.lp) #app h1.text-white,
+body:not(.lp) #app h2.text-white,
+body:not(.lp) #app h3.text-white,
+body:not(.lp) #tool-interface h1.text-white,
+body:not(.lp) #tool-interface h2.text-white,
+body:not(.lp) #tool-interface h3.text-white,
+body:not(.lp) #tool-content h1.text-white,
+body:not(.lp) #tool-content h2.text-white,
+body:not(.lp) #tool-content h3.text-white {
+  color: #172033 !important;
+}
+body:not(.lp) #app .border-gray-700,
+body:not(.lp) #app .border-gray-600,
+body:not(.lp) #tool-interface .border-gray-700,
+body:not(.lp) #tool-interface .border-gray-600,
+body:not(.lp) #tool-content .border-gray-700,
+body:not(.lp) #tool-content .border-gray-600 {
+  border-color: #e2e8f0 !important;
+}
+body:not(.lp) #app input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body:not(.lp) #app select,
+body:not(.lp) #app textarea,
+body:not(.lp) #tool-interface input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body:not(.lp) #tool-interface select,
+body:not(.lp) #tool-interface textarea,
+body:not(.lp) #tool-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body:not(.lp) #tool-content select,
+body:not(.lp) #tool-content textarea {
+  background-color: #fff;
+  color: #263149;
+  border-color: #d9e0eb;
+}
+body:not(.lp) #app input::placeholder,
+body:not(.lp) #app textarea::placeholder,
+body:not(.lp) #tool-interface input::placeholder,
+body:not(.lp) #tool-interface textarea::placeholder,
+body:not(.lp) #tool-content input::placeholder,
+body:not(.lp) #tool-content textarea::placeholder {
+  color: #94a0b2;
+}
+body:not(.lp) #drop-zone {
+  background: #fbfcff !important;
+  border-color: #cbd5e1 !important;
+  color: #263149;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+body:not(.lp) #drop-zone:hover,
+body:not(.lp) #drop-zone.bg-gray-700 {
+  background: #f1f3ff !important;
+  border-color: #8177ef !important;
+}
+body:not(.lp) #drop-zone .text-gray-400,
+body:not(.lp) #drop-zone .text-gray-500 {
+  color: #64748b !important;
+}
+body:not(.lp) #tool-interface {
+  background: #fff !important;
+  border: 1px solid #e5eaf2 !important;
+  box-shadow: 0 16px 40px rgba(30, 41, 59, .07) !important;
+}
+body:not(.lp) #loader-modal > div,
+body:not(.lp) #alert-modal > div,
+body:not(.lp) #password-modal > div,
+body:not(.lp) #shortcuts-modal > div,
+body:not(.lp) #warning-modal > div {
+  background: #fff !important;
+  color: #263149 !important;
+  border-color: #e2e8f0 !important;
+}
+body:not(.lp) .legal-content h2 { color: #172033; }
+body:not(.lp) .legal-content h3 { color: #5546e8; }
+body:not(.lp) .legal-content p,
+body:not(.lp) .legal-content ul { color: #526078; }
+body:not(.lp) .legal-content a { color: #5546e8; }
+@media (max-width: 639px) {
+  body:not(.lp) #tool-interface { padding: 1rem !important; }
+  body:not(.lp) #drop-zone { min-height: 11rem; }
+}
+
