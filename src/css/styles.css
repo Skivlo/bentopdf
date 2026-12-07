@@ -555,7 +555,7 @@ footer a {
     0 4px 6px -4px rgba(79, 70, 229, 0.3);
 }
 
-.btn-gradient:focus {
+.btn-gradient:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
   box-shadow:
