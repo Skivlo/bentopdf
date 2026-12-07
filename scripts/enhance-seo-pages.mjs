@@ -273,10 +273,9 @@ function rebrandToolPage(document, slug) {
 
   // Preserve upstream engine attribution when rebranding customer-facing copy.
   const attributionPattern = /BentoPDF's own engine/gi;
-  for (const textNode of document.createTreeWalker(
-    document.body,
-    4
-  )) {
+  const textWalker = document.createTreeWalker(document.body, 4);
+  let textNode;
+  while ((textNode = textWalker.nextNode())) {
     if (attributionPattern.test(textNode.nodeValue || '')) {
       textNode.nodeValue = textNode.nodeValue.replace(
         attributionPattern,
