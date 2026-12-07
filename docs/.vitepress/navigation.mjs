@@ -4,7 +4,7 @@ export const nav = [
   { text: 'Tools', link: '/tools/' },
   { text: 'Self-Hosting', link: '/self-hosting/' },
   { text: 'Contributing', link: '/contributing' },
-  { text: 'Commercial License', link: '/licensing' },
+  { text: 'Licensing', link: '/licensing' },
 ];
 
 export const sidebar = {
@@ -188,7 +188,7 @@ export const sidebar = {
         { text: 'Tools Reference', link: '/tools/' },
         { text: 'Self-Hosting', link: '/self-hosting/' },
         { text: 'Contributing', link: '/contributing' },
-        { text: 'Commercial License', link: '/licensing' },
+        { text: 'Licensing', link: '/licensing' },
       ],
     },
   ],
