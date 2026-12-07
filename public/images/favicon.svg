@@ -1,6 +1,15 @@
-<svg width="166" height="166" viewBox="0 0 166 166" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="166" height="166" rx="36" fill="#0F172A"/>
-<path d="M46 18H94L118 42V138C118 143 114 147 109 147H46C41 147 37 143 37 138V27C37 22 41 18 46 18Z" fill="#F8FAFC"/>
-<path d="M94 18V42H118" fill="#CBD5E1"/>
-<path d="M91 65C84 57 70 56 61 62C50 69 57 79 73 82L88 85C104 89 109 101 99 111C88 123 67 122 55 112" stroke="#0891B2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Skivlo">
+  <defs>
+    <linearGradient id="paper" x1="25" y1="14" x2="104" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="39" y1="42" x2="92" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="31" fill="#0B1224"/>
+  <path d="M38 15h35l25 25v65a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8V23a8 8 0 0 1 8-8Z" fill="url(#paper)"/>
+  <path d="M73 15v25h25" fill="#B9CBE0"/>
+  <path d="M79 52c-5-7-18-9-27-3-9 6-5 15 8 18l12 3c14 4 17 14 8 22-10 9-27 8-37-1" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 99h39" stroke="#9AAFC8" stroke-width="4" stroke-linecap="round" opacity=".65"/>
 </svg>
