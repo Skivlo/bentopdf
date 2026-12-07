@@ -280,7 +280,7 @@ function rebrandToolPage(document, slug) {
     if (attributionPattern.test(textNode.nodeValue || '')) {
       textNode.nodeValue = textNode.nodeValue.replace(
         attributionPattern,
-        'the open-source Hyper Compress engine from the BentoPDF project'
+        'the upstream open-source Hyper Compress engine'
       );
     }
     attributionPattern.lastIndex = 0;
