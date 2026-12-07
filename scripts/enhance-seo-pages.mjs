@@ -271,6 +271,21 @@ function rebrandToolPage(document, slug) {
     }
   }
 
+  // Preserve upstream engine attribution when rebranding customer-facing copy.
+  const attributionPattern = /BentoPDF's own engine/gi;
+  for (const textNode of document.createTreeWalker(
+    document.body,
+    4
+  )) {
+    if (attributionPattern.test(textNode.nodeValue || '')) {
+      textNode.nodeValue = textNode.nodeValue.replace(
+        attributionPattern,
+        'the open-source Hyper Compress engine from the BentoPDF project'
+      );
+    }
+    attributionPattern.lastIndex = 0;
+  }
+
   document.title = document.title
     .replace(/Skivlo's/g, "Skivlo's")
     .replace(/BentoPDF/gi, 'Skivlo PDF Tools')
